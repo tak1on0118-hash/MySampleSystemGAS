@@ -210,7 +210,6 @@ function dailyReportSendSystem(){
     pdf_move_folder = pdf_folder.createFolder(target_name);
     console.log("フォルダ「" + target_name + "」を作成した");
     move_folder_Id = pdf_move_folder.getId();
-    console.log("folder_Id : " + folder_Id);
   }
   
   //フォルダの移動
@@ -300,7 +299,7 @@ function summarizeOnSubmit(form_sheet, form_lastRow) {
 
   if (!success) {
     const finalResText = response ? response.getContentText() : "通信失敗";
-    form_sheet.getRange(lastRow, 27).setValue("AIエラー: サーバーが混雑しています。後で再実行してください。");
+    form_sheet.getRange(form_lastRow, 27).setValue("AIエラー: サーバーが混雑しています。後で再実行してください。");
     console.error("最終エラー詳細:", finalResText);
     return;
   }
